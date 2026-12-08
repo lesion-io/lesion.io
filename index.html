@@ -185,6 +185,284 @@
         filter: brightness(0.96);
         transition-duration: 0.06s;
       }
+
+      /* Lets the Lesion Search grid shrink on phones; without this the
+         search mock forces the column wider than the screen. */
+      #search .grid > *,
+      #search input {
+        min-width: 0;
+      }
+
+      /* Mind map (How a CVE Becomes Intelligence). Plain CSS, not Tailwind,
+         so it works with the existing purged src/output.css. */
+      .mm-tabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 48px;
+      }
+
+      .mm-tab {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: transparent;
+        color: #9aa1ad;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .mm-tab[aria-selected="true"] {
+        background: rgba(220, 95, 0, 0.14);
+        border-color: rgba(220, 95, 0, 0.6);
+        color: #fff;
+      }
+
+      .mm-tab:focus-visible,
+      .mm-chip:focus-visible {
+        outline: 2px solid #dc5f00;
+        outline-offset: 3px;
+      }
+
+      .mm {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(190px, 230px) minmax(0, 1fr);
+        column-gap: 96px;
+        align-items: center;
+      }
+
+      .mm[hidden] {
+        display: none;
+      }
+
+      .mm-lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .mm-lines path {
+        fill: none;
+        stroke: rgba(220, 95, 0, 0.55);
+        stroke-width: 1.5;
+        stroke-dasharray: 5 7;
+        animation: mm-flow 1.6s linear infinite;
+      }
+
+      .mm-lines circle {
+        fill: #dc5f00;
+      }
+
+      @keyframes mm-flow {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mm-lines path {
+          animation: none;
+        }
+      }
+
+      .mm-col {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .mm-col-label {
+        font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #64748b;
+      }
+
+      .mm-right .mm-col-label {
+        text-align: left;
+      }
+
+      .mm-left .mm-col-label {
+        text-align: right;
+      }
+
+      .mm-node {
+        padding: 16px 18px;
+        border-radius: 12px;
+        background: rgba(12, 12, 12, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: border-color 0.2s, transform 0.2s;
+      }
+
+      .mm-node:hover {
+        border-color: rgba(220, 95, 0, 0.55);
+        transform: translateY(-1px);
+      }
+
+      .mm-node-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .mm-num {
+        font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: #ff8533;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(220, 95, 0, 0.12);
+      }
+
+      .mm-soon {
+        margin-left: auto;
+        font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: #ff8533;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px dashed rgba(220, 95, 0, 0.6);
+      }
+
+      .mm-node ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 4px;
+      }
+
+      .mm-node li {
+        position: relative;
+        padding-left: 14px;
+        font-size: 0.875rem;
+        line-height: 1.45;
+        color: #9aa1ad;
+      }
+
+      .mm-node li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(220, 95, 0, 0.75);
+      }
+
+      .mm-center {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 32px 20px;
+        border-radius: 18px;
+        background: radial-gradient(circle at 50% 0%, rgba(220, 95, 0, 0.28), rgba(0, 0, 0, 0.92) 72%);
+        border: 2px solid rgba(220, 95, 0, 0.65);
+        box-shadow: 0 0 70px rgba(220, 95, 0, 0.18);
+      }
+
+      .mm-center-kicker {
+        font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ff8533;
+        margin-bottom: 6px;
+      }
+
+      .mm-center-title {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.1;
+        background: linear-gradient(to right, #ffffff, #dc5f00);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .mm-center-sub {
+        margin-top: 6px;
+        font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12px;
+        color: #9aa1ad;
+      }
+
+      .mm-out {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 48px;
+      }
+
+      .mm-out-label {
+        font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-right: 4px;
+      }
+
+      .mm-chip {
+        font-size: 0.875rem;
+        color: #cbd5e1;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        transition: border-color 0.2s, color 0.2s;
+      }
+
+      .mm-chip:hover {
+        color: #dc5f00;
+        border-color: rgba(220, 95, 0, 0.5);
+      }
+
+      /* Stacked layout on narrow screens: center first, branches below. */
+      @media (max-width: 960px) {
+        .mm {
+          grid-template-columns: 1fr;
+          row-gap: 24px;
+        }
+
+        .mm-lines {
+          display: none;
+        }
+
+        .mm-center {
+          order: -1;
+        }
+
+        .mm-col {
+          padding-left: 16px;
+          border-left: 2px solid rgba(220, 95, 0, 0.35);
+          gap: 12px;
+        }
+
+        .mm-left .mm-col-label {
+          text-align: left;
+        }
+      }
     </style>
   </head>
   <body class="text-white">
@@ -263,10 +541,10 @@
             </a>
 
             <a
-              href="#pricing"
+              href="./teams.html"
               class="px-4 py-2 rounded-lg hover:bg-[rgba(255,255,255,0.06)] hover:text-[#dc5f00] transition-all text-slate-300 font-medium"
             >
-              Pricing
+              For Teams
             </a>
 
             <div class="dropdown relative">
@@ -293,7 +571,7 @@
               <div class="dropdown-content">
                 <a href="https://community.lesion.io/">Community</a>
                 <a href="https://lesionio.userjot.com">Feedback/Updates</a>
-		<a href="https://lesion.io/docs.html">API Docs</a>
+                <a href="https://lesion.io/docs.html">API Docs</a>
               </div>
             </div>
           </div>
@@ -386,10 +664,10 @@
             Leaderboard
           </a>
           <a
-            href="#pricing"
+            href="./teams.html"
             class="px-4 py-2 rounded-lg hover:bg-[rgba(255,255,255,0.06)] hover:text-[#dc5f00] transition-all text-slate-300 font-medium"
           >
-            Pricing
+            For Teams
           </a>
           <a
             href="#"
@@ -401,13 +679,19 @@
             href="https://community.lesion.io/"
             class="px-4 py-2 pl-8 rounded-lg hover:bg-[rgba(255,255,255,0.06)] hover:text-[#dc5f00] transition-all text-slate-400 text-sm font-medium"
           >
-            Blog
+            Community
           </a>
           <a
             href="https://lesionio.userjot.com"
             class="px-4 py-2 pl-8 rounded-lg hover:bg-[rgba(255,255,255,0.06)] hover:text-[#dc5f00] transition-all text-slate-400 text-sm font-medium"
           >
             Feedback/Updates
+          </a>
+          <a
+            href="https://lesion.io/docs.html"
+            class="px-4 py-2 pl-8 rounded-lg hover:bg-[rgba(255,255,255,0.06)] hover:text-[#dc5f00] transition-all text-slate-400 text-sm font-medium"
+          >
+            API Docs
           </a>
           <div class="nav-divider"></div>
           <button
@@ -499,28 +783,32 @@
             A searchable exploit intelligence database connecting vulnerabilities to real, testable proof-of-concepts.
           </p>
 
-          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+          <div class="flex flex-col sm:flex-row items-center gap-4 justify-center mb-16">
             <button
-              onclick="window.open('https://app.lesion.io/signup')"
-              class="px-8 py-4 rounded-lg bg-[#dc5f00] hover:bg-[#c25400] text-white font-medium transition-all flex items-center justify-center gap-2"
+              type="button"
+              onclick="window.open('https://app.lesion.io/search')"
+              class="px-6 py-3 rounded-lg bg-[#dc5f00] hover:bg-[#c25400] text-white font-medium transition-all flex items-center justify-center gap-2"
             >
-              Join for Free
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="2.25"
                 stroke-linecap="round"
                 stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <polyline points="9 18 15 12 9 6" />
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
               </svg>
+              Start a Search
             </button>
             <button
-              class="px-8 py-4 rounded-lg border-2 border-[rgba(255,255,255,0.12)] text-[#dc5f00] hover:bg-[rgba(255,255,255,0.06)] font-medium transition-all"
+              type="button"
+              class="px-6 py-3 rounded-lg border-2 border-[rgba(255,255,255,0.12)] text-[#dc5f00] hover:bg-[rgba(255,255,255,0.06)] font-medium transition-all"
             >
               Watch Demo
             </button>
@@ -1045,7 +1333,7 @@
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(255,255,255,0.06)] text-[#dc5f00] border border-[rgba(255,255,255,0.12)] mb-4">Score</span>
             <h3 class="text-xl mb-3 font-semibold">Contribution Leaderboards</h3>
             <p class="text-slate-400">
-              Community driven points system to reward the hard working security community for there CVEs and writeups. 
+              Community driven points system to reward the hard working security community for their CVEs and writeups.
             </p>
           </div>
 
@@ -1082,365 +1370,239 @@
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section id="pricing" class="py-24 px-6 relative z-10 bg-[rgba(255,255,255,0.02)]">
+    <!-- How it works: mind maps -->
+    <section
+      id="how-it-works"
+      class="py-24 px-6 relative z-10 bg-[rgba(255,255,255,0.02)]"
+    >
       <div class="max-w-7xl mx-auto">
         <div class="text-center mb-16">
           <div
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[rgba(255,255,255,0.06)] text-[#dc5f00] border border-[rgba(255,255,255,0.12)] mb-4"
           >
-            <span class="text-sm font-medium">Lesion Search</span>
+            <span class="text-sm font-medium">Under the Hood</span>
           </div>
           <h2 class="text-4xl md:text-5xl mb-4 font-bold">
-            Power Your Recon
+            How a CVE Becomes Intelligence
           </h2>
           <p class="text-xl text-slate-400 max-w-2xl mx-auto">
-            You're not just paying for features—you're funding automation, integrations, and the support that keeps the vision going.
+            Every record is rebuilt from the ground up: synced, normalized, mapped to working exploits, and credited to the people who found it.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <div
-            class="p-8 bg-[rgba(255,255,255,0.05)] border-2 border-[rgba(255,255,255,0.12)] rounded-lg"
-          >
-            <h3 class="text-2xl mb-2 font-semibold">Researcher</h3>
-            <div class="mb-6">
-              <span class="text-4xl font-bold">Free</span>
+        <div class="mm-tabs" role="tablist" aria-label="Lesion pipelines">
+          <button type="button" class="mm-tab" role="tab" id="mm-tab-enrich" aria-controls="mm-enrich" aria-selected="true">
+            CVE enrichment
+          </button>
+          <button type="button" class="mm-tab" role="tab" id="mm-tab-publish" aria-controls="mm-publish" aria-selected="false" tabindex="-1">
+            Exploit publishing
+          </button>
+        </div>
+
+        <!-- Map 1: CVE enrichment -->
+        <div class="mm" id="mm-enrich" role="tabpanel" aria-labelledby="mm-tab-enrich">
+          <svg class="mm-lines" aria-hidden="true"></svg>
+
+          <div class="mm-col mm-left">
+            <div class="mm-col-label">The core record</div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">01</span>NVD sync</div>
+              <ul>
+                <li>Pulled from NVD every 4 hours</li>
+                <li>Weekly 10-day lookback catches late NVD updates</li>
+                <li>Descriptions, CVSS scores and CWEs</li>
+              </ul>
             </div>
-            <ul class="space-y-3 mb-8">
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Unlimited Searches</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300"
-                  >Advanced Filtering</span
-                >
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Recognition via Contributions</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Custom Enrichments</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Exploit Research & Guides</span>
-              </li>
-            </ul>
-            <button
-              onclick="window.open('https://app.lesion.io/signup')"
-              class="w-full px-6 py-3 rounded-lg bg-[rgba(255,255,255,0.08)] hover:bg-[rgba(255,255,255,0.14)] text-white font-medium transition-all"
-            >
-              Get Started
-            </button>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">02</span>Affected versions</div>
+              <ul>
+                <li>CPE configurations normalized and deduplicated</li>
+                <li>Version ranges indexed for version-aware search</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">03</span>Vulnerability categories</div>
+              <ul>
+                <li>153 CWEs mapped into 15 plain-language categories</li>
+                <li>Computed at index time for instant filtering</li>
+              </ul>
+            </div>
           </div>
 
-          <div
-            class="p-8 bg-[rgba(255,255,255,0.07)] border-2 border-[#dc5f00]/60 rounded-lg scale-105"
-          >
-            <div
-              class="inline-block px-3 py-1 rounded-full bg-[#dc5f00] text-white text-xs font-medium mb-4"
-            >
-              Most Popular
-            </div>
-            <h3 class="text-2xl mb-2 font-semibold">Penetration Tester</h3>
-            <div class="mb-6">
-              <span class="text-4xl font-bold">$15</span>
-              <span class="text-slate-400">/month</span>
-            </div>
-            <ul class="space-y-3 mb-8">
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300"
-                  >API Access</span
-                >
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300"
-                  >Saved Searches</span
-                >
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Search Exports</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">CVE Exports</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Supporter Badge</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Email Support</span>
-              </li>
-            </ul>
-            <button
-              onclick="window.open('https://app.lesion.io/signup')"
-              class="w-full px-6 py-3 rounded-lg bg-[#dc5f00] hover:bg-[#c25400] text-white font-medium transition-all"
-            >
-              Get Started
-            </button>
+          <div class="mm-center">
+            <div class="mm-center-kicker">Enriched record</div>
+            <div class="mm-center-title">CVE</div>
+            <div class="mm-center-sub">CVE-2024-53677</div>
           </div>
 
-          <div
-            class="p-8 bg-[rgba(255,255,255,0.05)] border-2 border-[rgba(255,255,255,0.12)] rounded-lg"
-          >
-            <h3 class="text-2xl mb-2 font-semibold">Enterprise</h3>
-            <div class="mb-6">
-              <span class="text-4xl font-bold">Custom</span>
+          <div class="mm-col mm-right">
+            <div class="mm-col-label">Lesion enrichment</div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">04</span>Exploit &amp; PoC mapping</div>
+              <ul>
+                <li>Public PoC repositories matched to the CVEs they target</li>
+                <li>Exploit availability flagged on every record</li>
+              </ul>
             </div>
-            <ul class="space-y-3 mb-8">
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300"
-                  >Tailored API Limits</span
-                >
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Service Level Agreements</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Custom Integration Building</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300"
-                  >Dedicated Support</span
-                >
-              </li>
-              <li class="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9aa1ad"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="mt-0.5 flex-shrink-0"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span class="text-sm text-slate-300">Team Discounts</span>
-              </li>
-            </ul>
-            <button
-              class="w-full px-6 py-3 rounded-lg bg-[rgba(255,255,255,0.08)] hover:bg-[rgba(255,255,255,0.14)] text-white font-medium transition-all"
-              onclick="window.open('https://app.lesion.io/contact_us')"
-            >
-              Contact Sales
-            </button>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">05</span>References &amp; patches</div>
+              <ul>
+                <li>References tagged by source</li>
+                <li>Vendor advisories, patches and mitigations in one place</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">06</span>Researcher credit</div>
+              <ul>
+                <li>Discoverer credits pulled from CVE JSON 5.x records</li>
+                <li>Researchers claim and verify their own CVEs</li>
+              </ul>
+            </div>
           </div>
+        </div>
+
+        <!-- Map 2: Exploit publishing -->
+        <div class="mm" id="mm-publish" role="tabpanel" aria-labelledby="mm-tab-publish" hidden>
+          <svg class="mm-lines" aria-hidden="true"></svg>
+
+          <div class="mm-col mm-left">
+            <div class="mm-col-label">Where exploits come from</div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">01</span>Discovered</div>
+              <ul>
+                <li>Public GitHub PoC repositories</li>
+                <li>Exploit research and writeups across the web</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">02</span>Community submitted</div>
+              <ul>
+                <li>Researchers claim and import their own repos</li>
+                <li>Contributions earn points on the leaderboard</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">03</span>Lesion authored<span class="mm-soon">Coming soon</span></div>
+              <ul>
+                <li>Per-CVE bundles: exploit, version scanner, Nuclei template and remediation steps</li>
+                <li>Free for everyone</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mm-center">
+            <div class="mm-center-kicker">Ready to test</div>
+            <div class="mm-center-title">Exploit</div>
+            <div class="mm-center-sub">published on Lesion</div>
+          </div>
+
+          <div class="mm-col mm-right">
+            <div class="mm-col-label">How they're published</div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">04</span>Mapped</div>
+              <ul>
+                <li>Linked to the exact CVE IDs it targets</li>
+                <li>Tied to affected products and versions</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">05</span>Attributed</div>
+              <ul>
+                <li>Repo ownership verified before credit is given</li>
+                <li>Author profile linked from every claimed exploit</li>
+              </ul>
+            </div>
+            <div class="mm-node">
+              <div class="mm-node-title"><span class="mm-num">06</span>Searchable</div>
+              <ul>
+                <li>Listed on the CVE's Exploits and GitHub PoCs tabs</li>
+                <li>Filterable in search and available over the API</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mm-out">
+          <span class="mm-out-label">Delivered to</span>
+          <a class="mm-chip" href="https://app.lesion.io/search">Lesion Search</a>
+          <a class="mm-chip" href="https://lesion.io/docs.html">API</a>
+          <a class="mm-chip" href="./teams.html">Exports &amp; integrations</a>
         </div>
       </div>
     </section>
+
+    <!-- Mind map connectors and tabs -->
+    <script>
+      (function () {
+        var SVGNS = "http://www.w3.org/2000/svg";
+
+        function draw(mm) {
+          if (mm.hidden) return;
+          var svg = mm.querySelector(".mm-lines");
+          var center = mm.querySelector(".mm-center");
+          if (!svg || !center) return;
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          if (getComputedStyle(svg).display === "none") return;
+
+          var box = mm.getBoundingClientRect();
+          var c = center.getBoundingClientRect();
+          svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+          var cy = c.top + c.height / 2 - box.top;
+
+          mm.querySelectorAll(".mm-node").forEach(function (node) {
+            var r = node.getBoundingClientRect();
+            var onLeft = r.right <= c.left + 1;
+            var x1 = (onLeft ? c.left : c.right) - box.left;
+            var x2 = (onLeft ? r.right : r.left) - box.left;
+            var y2 = r.top + r.height / 2 - box.top;
+            var mx = (x1 + x2) / 2;
+
+            var path = document.createElementNS(SVGNS, "path");
+            path.setAttribute("d", "M" + x1 + "," + cy + " C" + mx + "," + cy + " " + mx + "," + y2 + " " + x2 + "," + y2);
+            svg.appendChild(path);
+
+            var dot = document.createElementNS(SVGNS, "circle");
+            dot.setAttribute("cx", x2);
+            dot.setAttribute("cy", y2);
+            dot.setAttribute("r", 3.5);
+            svg.appendChild(dot);
+          });
+        }
+
+        var maps = Array.prototype.slice.call(document.querySelectorAll(".mm"));
+        function drawAll() { maps.forEach(draw); }
+
+        if ("ResizeObserver" in window) {
+          var ro = new ResizeObserver(drawAll);
+          maps.forEach(function (mm) { ro.observe(mm); });
+        } else {
+          window.addEventListener("resize", drawAll);
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+        window.addEventListener("load", drawAll);
+        drawAll();
+
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".mm-tab"));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+          });
+          drawAll();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function () { select(tab); });
+          tab.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+            select(next);
+            next.focus();
+          });
+        });
+      })();
+    </script>
 
     <!-- CTA -->
     <section
@@ -1476,9 +1638,12 @@
         <div class="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div class="flex items-center gap-2 mb-4">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-              </svg>
-              <span class="text-lg font-semibold">Lesion.io</span>
+              <img
+                src="./src/images/Asset-5.png"
+                alt="Lesion.io"
+                width="140"
+                height="120"
+              />
             </div>
             <p class="text-sm text-slate-400">
                A searchable exploit intelligence database connecting vulnerabilities to real, testable proof-of-concepts. 
@@ -1488,17 +1653,17 @@
             <h4 class="mb-4 font-semibold">Product</h4>
             <ul class="space-y-2 text-sm text-slate-400">
               <li>
-                <a href="#" class="hover:text-[#dc5f00] transition-colors"
+                <a href="#features" class="hover:text-[#dc5f00] transition-colors"
                   >Features</a
                 >
               </li>
               <li>
-                <a href="#pricing" class="hover:text-[#dc5f00] transition-colors"
-                  >Pricing</a
+                <a href="./teams.html" class="hover:text-[#dc5f00] transition-colors"
+                  >For Teams</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-[#dc5f00] transition-colors"
+                <a href="https://lesion.io/docs.html" class="hover:text-[#dc5f00] transition-colors"
                   >Documentation</a
                 >
               </li>
